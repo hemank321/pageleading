@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DigiBoost Studio — Agensi Digital Marketing Berbasis Konversi & WhatsApp</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        royal: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            600: '#2563EB',
+                            700: '#1D4ED8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                            950: '#0F172A',
+                        },
+                        sun: {
+                            300: '#fde047',
+                            400: '#FACC15',
+                            500: '#EAB308',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-white text-slate-800 font-sans antialiased selection:bg-sun-400 selection:text-royal-950">
+
+    <!-- ==================== 1. TOP PRESENTATION & WHATSAPP CONFIG BAR ==================== -->
+    <div class="bg-royal-950 text-white border-b border-white/15 py-2.5 px-4 text-xs relative z-50">
+        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2 text-center lg:text-left">
+                <span class="px-2 py-0.5 rounded bg-sun-400 text-royal-950 font-extrabold uppercase tracking-wider text-[10px]">
+                    Mode Presentasi & Simulasi WA
+                </span>
+                <span class="text-blue-200 hidden sm:inline">Masukkan nomor WhatsApp Anda agar <strong>seluruh tombol</strong> di halaman ini langsung terhubung:</span>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-2 w-full lg:w-auto">
+                <div class="relative flex items-center">
+                    <span class="absolute left-3 text-slate-400 font-bold"><i class="fa-brands fa-whatsapp text-emerald-400"></i></span>
+                    <input type="tel" id="globalWaInput" placeholder="6281234567890" class="pl-8 pr-3 py-1.5 rounded-lg bg-white/10 border border-white/20 text-white placeholder-slate-400 focus:outline-none focus:border-sun-400 font-bold w-44 text-xs">
+                </div>
+                <button type="button" onclick="applyGlobalWhatsApp()" class="px-3.5 py-1.5 rounded-lg bg-sun-400 hover:bg-sun-300 text-royal-950 font-extrabold transition-colors whitespace-nowrap">
+                    Terapkan ke Semua Tombol
+                </button>
+                <span id="waStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-bold text-[11px]">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span id="waStatusText">Terhubung ke +6281234567890</span>
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 2. NAVBAR ==================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand Logo dengan Custom SVG Megaphone/Growth -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-royal-700 to-royal-950 flex items-center justify-center shadow-lg shadow-royal-700/20 group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6 text-sun-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m3 11 18-5v12L3 14v-3z"/>
+                            <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-extrabold text-xl tracking-tight text-royal-950">DigiBoost<span class="text-royal-600">Studio</span></span>
+                        <span class="block text-[10px] font-bold uppercase tracking-widest text-slate-400 -mt-1">Offer & Conversion Agency</span>
+                    </div>
+                </a>
+
+                <!-- Links Navigasi -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-600">
+                    <a href="#pas-story" class="hover:text-royal-600 transition-colors">Masalah & Solusi</a>
+                    <a href="#uvp-benefits" class="hover:text-royal-600 transition-colors">Keunggulan (UVP)</a>
+                    <a href="#packages" class="hover:text-royal-600 transition-colors">Paket & Bonus</a>
+                    <a href="#case-studies" class="hover:text-royal-600 transition-colors">Bukti Hasil</a>
+                    <a href="#consultation" class="hover:text-royal-600 transition-colors">Konsultasi WA</a>
+                </nav>
+
+                <!-- Primary CTA Button -->
+                <div class="flex items-center gap-3">
+                    <button type="button" onclick="triggerWhatsApp('Konsultasi Strategi Digital Marketing & Klaim Diskon 40%')" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold px-5 py-2.5 rounded-xl shadow-md shadow-emerald-600/20 transition-all hover:-translate-y-0.5">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>Chat WhatsApp</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 3. HERO SECTION ==================== -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-royal-950 via-royal-800 to-royal-600 text-white pt-14 pb-20 lg:pt-20 lg:pb-28">
+        <!-- Aksen Glow Latar -->
+        <div class="absolute inset-0 pointer-events-none overflow-hidden">
+            <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-sun-400/20 blur-3xl"></div>
+            <div class="absolute bottom-0 left-0 w-96 h-96 rounded-full bg-blue-400/15 blur-3xl"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Column: Offer + UVP + Live Countdown -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <!-- Pill Badge + Live Countdown Timer -->
+                    <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 px-4 py-1.5 rounded-full bg-sun-400/15 border border-sun-400/50 text-sun-300 text-xs sm:text-sm font-bold mb-6">
+                        <span class="w-2.5 h-2.5 rounded-full bg-sun-400 animate-ping"></span>
+                        <span>Penawaran Khusus Bulan Ini: Diskon 40% + Gratis Audit Iklan — Berakhir dalam <span id="countdownTimer" class="font-extrabold text-white bg-royal-950/60 px-2 py-0.5 rounded ml-1">02:14:59</span></span>
+                    </div>
+
+                    <!-- Benefit-Driven Headline -->
+                    <h1 class="font-extrabold text-3xl sm:text-5xl lg:text-[50px] leading-[1.15] tracking-tight mb-6">
+                        Ubah Anggaran Iklan yang Boncos Menjadi <span class="text-sun-400">Mesin Penjualan Konsisten</span> dalam 30 Hari.
+                    </h1>
+
+                    <!-- Subheadline Highlighting UVP -->
+                    <p class="text-base sm:text-lg text-blue-100/95 leading-relaxed mb-8 max-w-2xl mx-auto lg:mx-0">
+                        Bukan sekadar mengejar <em>likes</em> atau klik kosong. Kami merancang <strong>pesan iklan yang menyentuh emosi audiens</strong> dan <strong>penawaran yang mustahil ditolak</strong>—langsung mengarahkan pembeli siap transfer ke WhatsApp Anda.
+                    </p>
+
+                    <!-- Dual CTAs -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-10">
+                        <button type="button" onclick="triggerWhatsApp('Klaim Audit Iklan Gratis & Konsultasi Promo Diskon 40%')" class="w-full sm:w-auto px-7 py-4 rounded-xl bg-sun-400 hover:bg-sun-300 text-royal-950 font-extrabold text-base shadow-xl shadow-sun-400/25 transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2.5">
+                            <i class="fa-brands fa-whatsapp text-xl text-emerald-800"></i>
+                            <span>Klaim Audit & Konsultasi via WhatsApp</span>
+                        </button>
+                        <a href="#packages" class="w-full sm:w-auto px-7 py-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/30 text-white font-bold text-base backdrop-blur-sm transition-all flex items-center justify-center gap-2">
+                            <span>Lihat Rincian Paket</span>
+                            <i class="fa-solid fa-arrow-down text-sun-300 text-sm"></i>
+                        </a>
+                    </div>
+
+                    <!-- Trust Strip -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 pt-5 border-t border-white/15 text-xs sm:text-sm font-semibold text-blue-100">
+                        <span><i class="fa-solid fa-circle-check text-sun-400 mr-1.5"></i>Dipercaya 120+ UMKM & Brand Lokal</span>
+                        <span><i class="fa-solid fa-circle-check text-sun-400 mr-1.5"></i>Rata-rata ROAS 4.2x</span>
+                        <span><i class="fa-solid fa-circle-check text-sun-400 mr-1.5"></i>Tanpa Kontrak Mengikat</span>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive Before vs After Dashboard Card (Slide 9 Megaphone & Chat Bubble) -->
+                <div class="lg:col-span-5">
+                    <div class="bg-royal-900/75 backdrop-blur-md border border-white/20 rounded-3xl p-6 sm:p-7 shadow-2xl">
+                        <!-- Header Toggle Sebelum vs Sesudah DigiBoost -->
+                        <div class="flex items-center justify-between gap-2 mb-5">
+                            <div class="flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-xl bg-sun-400 text-royal-950 flex items-center justify-center font-extrabold text-sm">
+                                    <i class="fa-solid fa-bullhorn"></i>
+                                </span>
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-blue-200">Simulasi Dampak Pesan</span>
+                            </div>
+
+                            <!-- Interactive Toggle Switch -->
+                            <div class="inline-flex rounded-xl bg-royal-950 p-1 border border-white/15 text-xs font-bold">
+                                <button type="button" id="btnBefore" onclick="toggleRoiMode('before')" class="px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition-all">
+                                    Sebelum
+                                </button>
+                                <button type="button" id="btnAfter" onclick="toggleRoiMode('after')" class="px-3 py-1.5 rounded-lg bg-sun-400 text-royal-950 shadow transition-all">
+                                    Sesudah
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Chat Bubble Simulasi Iklan -->
+                        <div id="simChatBubble" class="bg-white text-royal-950 rounded-2xl rounded-bl-none p-4 shadow-md mb-5 transition-all">
+                            <div class="flex items-center justify-between text-[11px] font-bold text-royal-600 mb-1">
+                                <span><i class="fa-solid fa-comment-dots mr-1"></i> Pesan & Penawaran Aktif</span>
+                                <span id="simBadge" class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-700">Konversi Tinggi</span>
+                            </div>
+                            <p id="simCopyText" class="text-xs sm:text-sm font-bold leading-snug">
+                                "Wajah Cerah Bebas Jerawat dalam 14 Hari — Diskon 40% + Garansi Uang Kembali! Klik WA Sekarang."
+                            </p>
+                        </div>
+
+                        <!-- Metrik Dashboard Real-Time -->
+                        <div class="bg-white text-slate-800 rounded-2xl p-5 shadow-inner space-y-4">
+                            <div class="grid grid-cols-2 gap-3">
+                                <div id="metricBox1" class="bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 transition-all">
+                                    <div class="text-[11px] font-bold text-slate-500">Perubahan Closing WA</div>
+                                    <div id="metricClosing" class="font-extrabold text-2xl sm:text-3xl text-emerald-700 mt-0.5">+245%</div>
+                                    <div id="metricClosingSub" class="text-[11px] font-bold text-emerald-600 mt-1">Pesan tajam & relevan</div>
+                                </div>
+                                <div id="metricBox2" class="bg-royal-50 border border-royal-200 rounded-xl p-3.5 transition-all">
+                                    <div class="text-[11px] font-bold text-slate-500">Biaya per Chat WA</div>
+                                    <div id="metricCost" class="font-extrabold text-2xl sm:text-3xl text-royal-800 mt-0.5">Rp 4.200</div>
+                                    <div id="metricCostSub" class="text-[11px] font-bold text-royal-600 mt-1">Hemat 62% anggaran</div>
+                                </div>
+                            </div>
+
+                            <div id="simSummaryBanner" class="rounded-xl bg-royal-950 text-white p-3.5 text-xs flex items-center justify-between">
+                                <span id="simSummaryLabel" class="font-semibold text-blue-100">Status: Pesan Tajam, Closing Naik +245%</span>
+                                <span id="simRoasBadge" class="px-2.5 py-1 rounded-lg bg-sun-400 text-royal-950 font-extrabold">ROAS 4.2x</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. STORYTELLING SECTION — KERANGKA PAS ==================== -->
+    <section id="pas-story" class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-royal-50 text-royal-700 font-bold text-xs uppercase tracking-wider mb-3">
+                    Storytelling & Persuasive Messaging (Kerangka PAS)
+                </span>
+                <h2 class="font-extrabold text-3xl sm:text-4xl text-royal-950 mb-4">
+                    Mengapa Iklan Anda Ramai Dilihat Tapi Sepi Pembeli?
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg">
+                    Sesuai prinsip <em>Offer & Message Development</em>, pelanggan membeli karena solusi atas masalah mereka—bukan karena sekadar melihat iklan yang bagus.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-7">
+                <!-- 01. PROBLEM -->
+                <div class="rounded-3xl bg-slate-50 border border-slate-200 p-7 hover:shadow-lg transition-all">
+                    <div class="flex items-center justify-between mb-5">
+                        <span class="px-3 py-1 rounded-lg bg-red-100 text-red-700 font-extrabold text-xs uppercase">01. Problem (Masalah)</span>
+                        <i class="fa-solid fa-circle-exclamation text-red-500 text-xl"></i>
+                    </div>
+                    <h3 class="font-extrabold text-xl text-royal-950 mb-3">
+                        Budget Habis Jutaan, Prospek Cuma Tanya Harga Lalu Menghilang
+                    </h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Iklan sudah jalan setiap hari, tapi pesan yang disampaikan terlalu umum dan membosankan. Akibatnya calon pembeli tidak merasakan urgensi untuk segera membeli produk Anda.
+                    </p>
+                </div>
+
+                <!-- 02. AGITATE -->
+                <div class="rounded-3xl bg-slate-50 border border-slate-200 p-7 hover:shadow-lg transition-all">
+                    <div class="flex items-center justify-between mb-5">
+                        <span class="px-3 py-1 rounded-lg bg-amber-100 text-amber-800 font-extrabold text-xs uppercase">02. Agitate (Dampak)</span>
+                        <i class="fa-solid fa-fire text-amber-500 text-xl"></i>
+                    </div>
+                    <h3 class="font-extrabold text-xl text-royal-950 mb-3">
+                        Biaya Akuisisi Membengkak & Pasar Direbut Kompetitor
+                    </h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Jika dibiarkan terus-menerus, saldo iklan terkuras tanpa balik modal, sementara kompetitor dengan penawaran yang jauh lebih menggoda dengan mudah merebut pelanggan potensial Anda.
+                    </p>
+                </div>
+
+                <!-- 03. SOLUTION -->
+                <div class="rounded-3xl bg-gradient-to-br from-royal-800 to-royal-950 text-white p-7 shadow-xl border-2 border-sun-400">
+                    <div class="flex items-center justify-between mb-5">
+                        <span class="px-3 py-1 rounded-lg bg-sun-400 text-royal-950 font-extrabold text-xs uppercase">03. Solution (Solusi)</span>
+                        <i class="fa-solid fa-rocket text-sun-400 text-xl"></i>
+                    </div>
+                    <h3 class="font-extrabold text-xl text-white mb-3">
+                        DigiBoost Merombak Offer & Message Anda Hingga Closing
+                    </h3>
+                    <p class="text-sm text-blue-100 leading-relaxed mb-5">
+                        Kami merangkai pesan berbasis manfaat nyata, menambahkan insentif penawaran yang kuat, dan mengarahkan prospek hangat langsung masuk ke WhatsApp Anda siap transaksi.
+                    </p>
+                    <button type="button" onclick="triggerWhatsApp('Konsultasi Solusi Iklan & Perbaikan Offer Bisnis Saya')" class="inline-flex items-center gap-2 text-sun-400 hover:text-sun-300 font-extrabold text-xs">
+                        <span>Konsultasikan Masalah Iklan Anda</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. BENEFITS OVER FEATURES & UVP COMPARISON ==================== -->
+    <section id="uvp-benefits" class="py-20 bg-slate-50 border-y border-slate-200/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-sun-400/30 text-royal-950 font-bold text-xs uppercase tracking-wider mb-3">
+                    Prinsip Utama Slide 9: Benefits Over Features & UVP
+                </span>
+                <h2 class="font-extrabold text-3xl sm:text-4xl text-royal-950 mb-4">
+                    Mengapa Pebisnis Memilih DigiBoost Studio?
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg">
+                    Kami tidak sekadar menjual daftar fitur teknis, melainkan menghadirkan manfaat nyata yang langsung berdampak pada pertumbuhan omzet bisnis Anda.
+                </p>
+            </div>
+
+            <!-- Side-by-Side Comparison Table -->
+            <div class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+                <div class="grid md:grid-cols-2">
+                    <!-- Kolom Kiri: Agensi Biasa -->
+                    <div class="p-8 sm:p-10 border-b md:border-b-0 md:border-r border-slate-200 bg-slate-50/60">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-slate-200 text-slate-700 font-bold text-xs mb-4">
+                            <i class="fa-solid fa-xmark"></i> Agensi Digital Biasa (Fokus Fitur Teknis)
+                        </div>
+                        <h3 class="font-extrabold text-2xl text-slate-700 mb-6">
+                            "Dapat 12 Desain Feed & Setting Iklan"
+                        </h3>
+                        <ul class="space-y-4 text-sm text-slate-600">
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-xmark text-red-400 mt-1"></i>
+                                <span>Fokus mengejar kuantitas postingan tanpa riset kebutuhan emosional target pasar.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-xmark text-red-400 mt-1"></i>
+                                <span>Headline iklan kaku dan hanya menyebutkan spesifikasi produk (fitur).</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-xmark text-red-400 mt-1"></i>
+                                <span>Tidak ada strategi penawaran (bonus, garansi, urgensi) untuk memicu pembeli bertindak cepat.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-xmark text-red-400 mt-1"></i>
+                                <span>Calon pembeli dibiarkan bingung tanpa alur CTA yang mengarah ke closing WhatsApp.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Kolom Kanan: DigiBoost Studio -->
+                    <div class="p-8 sm:p-10 bg-royal-950 text-white relative">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-sun-400 text-royal-950 font-extrabold text-xs mb-4">
+                            <i class="fa-solid fa-star"></i> DigiBoost Studio (Fokus Manfaat Bisnis & UVP)
+                        </div>
+                        <h3 class="font-extrabold text-2xl text-white mb-6">
+                            "Copywriting Psikologi Pembeli, Offer Tinggi & Optimasi WA"
+                        </h3>
+                        <ul class="space-y-4 text-sm text-blue-100">
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-sun-400 mt-1"></i>
+                                <span><strong>Riset Empati & UVP Tajam:</strong> Merumuskan alasan terkuat mengapa pelanggan harus memilih Anda dibanding kompetitor.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-sun-400 mt-1"></i>
+                                <span><strong>Benefit-Driven Copywriting:</strong> Mengubah fitur produk menjadi solusi nyata yang memperbaiki hidup pelanggan.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-sun-400 mt-1"></i>
+                                <span><strong>Irresistible Offer Design:</strong> Merancang paket promo, bonus bernilai tinggi, dan jaminan bebas risiko.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-sun-400 mt-1"></i>
+                                <span><strong>Integrasi Closing WhatsApp:</strong> CTA langsung ke WhatsApp lengkap dengan template follow-up anti-ghosting.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. SOCIAL PROOF & MINI CASE STUDIES ==================== -->
+    <section id="case-studies" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-royal-50 text-royal-700 font-bold text-xs uppercase tracking-wider mb-3">
+                    Studi Kasus & Kredibilitas Klien
+                </span>
+                <h2 class="font-extrabold text-3xl sm:text-4xl text-royal-950 mb-4">
+                    Hasil Nyata dari Penerapan Offer & Message yang Tepat
+                </h2>
+                <p class="text-slate-600 text-base">
+                    Konsistensi pesan dari iklan hingga WhatsApp terbukti meningkatkan konversi berbagai kategori bisnis lokal di Indonesia.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-7">
+                <!-- Case Study 1: Brand Skincare Lokal -->
+                <div class="rounded-3xl bg-slate-50 border border-slate-200 p-7 flex flex-col justify-between hover:shadow-lg transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-lg bg-royal-100 text-royal-800 font-extrabold text-xs">Brand Skincare Lokal</span>
+                            <span class="text-xs font-bold text-emerald-600"><i class="fa-solid fa-arrow-trend-up mr-1"></i>Terverifikasi</span>
+                        </div>
+                        <div class="bg-royal-900 text-white rounded-2xl p-4 mb-5 flex items-center justify-between">
+                            <div>
+                                <div class="text-[11px] text-blue-200">Lonjakan Leads Masuk</div>
+                                <div class="font-extrabold text-2xl text-sun-400">+310% Leads WA</div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-[11px] text-blue-200">Periode</div>
+                                <div class="font-bold text-sm">30 Hari</div>
+                            </div>
+                        </div>
+                        <p class="text-sm text-slate-600 italic leading-relaxed mb-5">
+                            "Sebelumnya iklan kami hanya menyebutkan kandungan serum. Setelah DigiBoost mengubah pesan menjadi solusi kulit kusam dalam 14 hari + bonus konsultasi kulit gratis, chat WA membludak!"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-slate-200">
+                        <div class="w-10 h-10 rounded-full bg-royal-700 text-white font-bold flex items-center justify-center text-xs">AN</div>
+                        <div>
+                            <div class="font-bold text-sm text-royal-950">Amanda Natasya</div>
+                            <div class="text-xs text-slate-500">Founder, AuraGlow Skincare</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Case Study 2: Klinik Kecantikan -->
+                <div class="rounded-3xl bg-slate-50 border border-slate-200 p-7 flex flex-col justify-between hover:shadow-lg transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-lg bg-sun-400/30 text-royal-950 font-extrabold text-xs">Klinik Kecantikan</span>
+                            <span class="text-xs font-bold text-emerald-600"><i class="fa-solid fa-arrow-trend-up mr-1"></i>Terverifikasi</span>
+                        </div>
+                        <div class="bg-royal-900 text-white rounded-2xl p-4 mb-5 flex items-center justify-between">
+                            <div>
+                                <div class="text-[11px] text-blue-200">Efisiensi Anggaran Iklan</div>
+                                <div class="font-extrabold text-2xl text-sun-400">Biaya Chat -58%</div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-[11px] text-blue-200">Booking Rate</div>
+                                <div class="font-bold text-sm">64% Closing</div>
+                            </div>
+                        </div>
+                        <p class="text-sm text-slate-600 italic leading-relaxed mb-5">
+                            "Penawaran paket 'First-Time Glow Voucher' yang dirumuskan DigiBoost membuat calon pasien langsung reservasi jadwal via WhatsApp tanpa banyak ragu."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-slate-200">
+                        <div class="w-10 h-10 rounded-full bg-sun-400 text-royal-950 font-bold flex items-center justify-center text-xs">DR</div>
+                        <div>
+                            <div class="font-bold text-sm text-royal-950">dr. Rina Wijaya</div>
+                            <div class="text-xs text-slate-500">Direktur, Belleza Aesthetic Clinic</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Case Study 3: Kursus Online -->
+                <div class="rounded-3xl bg-slate-50 border border-slate-200 p-7 flex flex-col justify-between hover:shadow-lg transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-extrabold text-xs">Kursus Online</span>
+                            <span class="text-xs font-bold text-emerald-600"><i class="fa-solid fa-arrow-trend-up mr-1"></i>Terverifikasi</span>
+                        </div>
+                        <div class="bg-royal-900 text-white rounded-2xl p-4 mb-5 flex items-center justify-between">
+                            <div>
+                                <div class="text-[11px] text-blue-200">Pertumbuhan Pendapatan</div>
+                                <div class="font-extrabold text-2xl text-sun-400">Omzet Naik 2.8x</div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-[11px] text-blue-200">ROAS</div>
+                                <div class="font-bold text-sm">4.9x Return</div>
+                            </div>
+                        </div>
+                        <p class="text-sm text-slate-600 italic leading-relaxed mb-5">
+                            "Script follow-up WhatsApp anti-ghosting dari DigiBoost benar-benar penyelamat. Peserta yang awalnya cuma tanya silabus langsung melunasi pendaftaran kelas."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-slate-200">
+                        <div class="w-10 h-10 rounded-full bg-royal-800 text-white font-bold flex items-center justify-center text-xs">FP</div>
+                        <div>
+                            <div class="font-bold text-sm text-royal-950">Fajar Pratama</div>
+                            <div class="text-xs text-slate-500">Co-Founder, Akademi Mahir Digital</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. IRRESISTIBLE OFFER, 3 PRICING CARDS & GUARANTEE ==================== -->
+    <section id="packages" class="py-20 bg-royal-50/70 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-sun-400 text-royal-950 font-extrabold text-xs uppercase tracking-wider mb-3">
+                    Penawaran Berinsentif Tinggi (Compelling Offer)
+                </span>
+                <h2 class="font-extrabold text-3xl sm:text-4xl text-royal-950 mb-4">
+                    Pilih Paket Akselerasi Penjualan Anda
+                </h2>
+                <p class="text-slate-600 text-base">
+                    Setiap paket dilengkapi <strong>Bonus Eksklusif Template Follow-Up WhatsApp Anti-Ghosting</strong> senilai Rp 750.000 untuk memaksimalkan closing tim Anda.
+                </p>
+            </div>
+
+            <!-- 3 Cards Pricing -->
+            <div class="grid lg:grid-cols-3 gap-8 items-stretch mb-14">
+                <!-- Card 1: Starter Growth -->
+                <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm flex flex-col justify-between hover:shadow-xl transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-royal-700">UMKM Baru Mulai</span>
+                            <span class="px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-700 text-xs font-extrabold">Hemat Rp 1.001.000</span>
+                        </div>
+                        <h3 class="font-extrabold text-2xl text-royal-950 mb-2">Starter Growth</h3>
+                        <p class="text-sm text-slate-600 mb-6">Fondasi pesan iklan berkonversi tinggi untuk mendatangkan chat WhatsApp harian secara konsisten.</p>
+
+                        <div class="mb-6 pb-6 border-b border-slate-100">
+                            <div class="text-sm text-slate-400 line-through font-semibold">Rp 2.500.000</div>
+                            <div class="font-extrabold text-3xl sm:text-4xl text-royal-950 mt-1">
+                                Rp 1.499.000<span class="text-xs font-normal text-slate-500">/bulan</span>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-3.5 text-sm text-slate-700 mb-8">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-royal-600 mt-1"></i>
+                                <span>Perumusan <strong>UVP & Offer Utama</strong> bisnis Anda</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-royal-600 mt-1"></i>
+                                <span>Setup & Optimasi Iklan <strong>Meta Ads (IG & FB)</strong></span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-royal-600 mt-1"></i>
+                                <span><strong>6 Materi Iklan Persuasif</strong> + Copywriting AIDA</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-royal-600 mt-1"></i>
+                                <span>Integrasi Link CTA Langsung ke WhatsApp</span>
+                            </li>
+                            <li class="flex items-start gap-2.5 bg-sun-400/20 text-royal-950 font-bold p-3 rounded-xl border border-sun-400/40">
+                                <i class="fa-solid fa-gift text-amber-600 mt-0.5"></i>
+                                <span>Bonus: 5 Template Script Follow-Up WhatsApp Anti-Ghosting senilai Rp 750.000</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button type="button" onclick="orderPackageWhatsApp('Starter Growth', 'Rp 1.499.000 (Harga Normal Rp 2.500.000)', '5 Template Script Follow-Up WhatsApp Anti-Ghosting senilai Rp 750.000')" class="w-full py-4 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-md shadow-emerald-600/20 transition-all flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>Pesan Paket Ini via WhatsApp</span>
+                    </button>
+                </div>
+
+                <!-- Card 2: Scale-Up Pro [PALING LARIS] -->
+                <div class="bg-royal-950 text-white rounded-3xl p-8 border-2 border-sun-400 shadow-2xl flex flex-col justify-between relative lg:-translate-y-3">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-sun-400 text-royal-950 font-extrabold text-xs px-4 py-1.5 rounded-full shadow-md uppercase tracking-wider">
+                        🔥 PALING LARIS
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-3 mt-1">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-sun-300">Akselerasi Omzet</span>
+                            <span class="px-2.5 py-0.5 rounded-md bg-sun-400/20 text-sun-300 text-xs font-extrabold">Hemat Rp 2.001.000</span>
+                        </div>
+                        <h3 class="font-extrabold text-2xl text-white mb-2">Scale-Up Pro</h3>
+                        <p class="text-sm text-blue-200 mb-6">Full Meta/TikTok Ads + Landing Page + Script Closing WA untuk melipatgandakan penjualan.</p>
+
+                        <div class="mb-6 pb-6 border-b border-white/15">
+                            <div class="text-sm text-blue-300/70 line-through font-semibold">Rp 5.000.000</div>
+                            <div class="font-extrabold text-3xl sm:text-4xl text-sun-400 mt-1">
+                                Rp 2.999.000<span class="text-xs font-normal text-blue-200">/bulan</span>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-3.5 text-sm text-blue-50 mb-8">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-sun-400 mt-1"></i>
+                                <span>Full Campaign <strong>Meta Ads + TikTok Ads</strong></span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-sun-400 mt-1"></i>
+                                <span><strong>Gratis 1 High-Converting Landing Page</strong> Terintegrasi WA</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-sun-400 mt-1"></i>
+                                <span><strong>14 Konten Iklan</strong> (Video Hook + Carousel Storytelling)</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-sun-400 mt-1"></i>
+                                <span>A/B Testing Headline & Penawaran Mingguan</span>
+                            </li>
+                            <li class="flex items-start gap-2.5 bg-sun-400 text-royal-950 font-extrabold p-3 rounded-xl">
+                                <i class="fa-solid fa-gift text-royal-950 mt-0.5"></i>
+                                <span>Bonus: 5 Template Script Follow-Up WhatsApp Anti-Ghosting senilai Rp 750.000 + Audit Funnel</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button type="button" onclick="orderPackageWhatsApp('Scale-Up Pro [PALING LARIS]', 'Rp 2.999.000 (Harga Normal Rp 5.000.000)', '5 Template Script Follow-Up WhatsApp Anti-Ghosting senilai Rp 750.000 + Audit Funnel')" class="w-full py-4 px-5 rounded-xl bg-sun-400 hover:bg-sun-300 text-royal-950 font-extrabold text-sm shadow-xl shadow-sun-400/25 transition-all flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-lg text-emerald-800"></i>
+                        <span>Pesan Paket Ini via WhatsApp</span>
+                    </button>
+                </div>
+
+                <!-- Card 3: Full Funnel Dominator -->
+                <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm flex flex-col justify-between hover:shadow-xl transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-royal-700">Dominasi Pasar</span>
+                            <span class="px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-700 text-xs font-extrabold">Hemat Rp 3.001.000</span>
+                        </div>
+                        <h3 class="font-extrabold text-2xl text-royal-950 mb-2">Full Funnel Dominator</h3>
+                        <p class="text-sm text-slate-600 mb-6">Eksklusif untuk brand yang ingin mendominasi pasar lintas platform dari awareness hingga retensi.</p>
+
+                        <div class="mb-6 pb-6 border-b border-slate-100">
+                            <div class="text-sm text-slate-400 line-through font-semibold">Rp 8.500.000</div>
+                            <div class="font-extrabold text-3xl sm:text-4xl text-royal-950 mt-1">
+                                Rp 5.499.000<span class="text-xs font-normal text-slate-500">/bulan</span>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-3.5 text-sm text-slate-700 mb-8">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-royal-600 mt-1"></i>
+                                <span><strong>Omnichannel Ads</strong> (Meta, TikTok, Google Search & Retargeting)</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-royal-600 mt-1"></i>
+                                <span><strong>25 Konten Kreatif Premium</strong> & Video Direct-Response</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-royal-600 mt-1"></i>
+                                <span><strong>Multi-Step Funnel Landing Page</strong> + CRM WA</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-royal-600 mt-1"></i>
+                                <span>Dedicated Strategist & Evaluasi Mingguan 1-on-1</span>
+                            </li>
+                            <li class="flex items-start gap-2.5 bg-sun-400/20 text-royal-950 font-bold p-3 rounded-xl border border-sun-400/40">
+                                <i class="fa-solid fa-gift text-amber-600 mt-0.5"></i>
+                                <span>Bonus: 5 Template Script Follow-Up WhatsApp Anti-Ghosting senilai Rp 750.000 + Video Hook Kit</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button type="button" onclick="orderPackageWhatsApp('Full Funnel Dominator', 'Rp 5.499.000 (Harga Normal Rp 8.500.000)', '5 Template Script Follow-Up WhatsApp Anti-Ghosting senilai Rp 750.000 + Video Hook Kit')" class="w-full py-4 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-md shadow-emerald-600/20 transition-all flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>Pesan Paket Ini via WhatsApp</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Risk-Reversal Guarantee Banner -->
+            <div class="bg-gradient-to-r from-royal-900 via-royal-800 to-royal-900 text-white rounded-3xl p-7 sm:p-9 shadow-xl border-2 border-sun-400/60 flex flex-col lg:flex-row items-center justify-between gap-6">
+                <div class="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-5">
+                    <div class="w-16 h-16 rounded-2xl bg-sun-400 text-royal-950 flex items-center justify-center text-3xl shrink-0 shadow-lg">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <div>
+                        <span class="inline-block px-3 py-0.5 rounded-full bg-sun-400/20 text-sun-300 font-extrabold text-xs uppercase tracking-wider mb-1.5">
+                            Risk-Reversal Guarantee
+                        </span>
+                        <h3 class="font-extrabold text-xl sm:text-2xl text-white mb-1.5">
+                            Garansi Performa 30 Hari Tanpa Risiko
+                        </h3>
+                        <p class="text-sm text-blue-100 leading-relaxed max-w-2xl">
+                            "Jika tidak ada peningkatan kualitas leads yang masuk ke WhatsApp Anda, kami lanjutkan optimasi bulan ke-2 <strong>GRATIS</strong> tanpa biaya jasa."
+                        </p>
+                    </div>
+                </div>
+                <button type="button" onclick="triggerWhatsApp('Tanya Detail Garansi Performa 30 Hari & Konsultasi Paket')" class="w-full lg:w-auto px-6 py-3.5 rounded-xl bg-sun-400 hover:bg-sun-300 text-royal-950 font-extrabold text-sm whitespace-nowrap shadow-lg transition-all flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-lg text-emerald-800"></i>
+                    <span>Klaim Garansi via WA</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 8. INTERACTIVE LEAD CAPTURE & CUSTOM WHATSAPP GENERATOR FORM ==================== -->
+    <section id="consultation" class="py-20 bg-gradient-to-br from-royal-950 via-royal-900 to-royal-800 text-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-10 items-center">
+                <!-- Left Info -->
+                <div class="lg:col-span-5 space-y-5">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-sun-400 text-royal-950 font-extrabold text-xs uppercase tracking-wider">
+                        Generator Penawaran WhatsApp
+                    </span>
+                    <h2 class="font-extrabold text-3xl sm:text-4xl leading-tight">
+                        Kirim Detail Bisnis Anda & Dapatkan Strategi Khusus via WhatsApp
+                    </h2>
+                    <p class="text-blue-100 text-sm sm:text-base leading-relaxed">
+                        Isi formulir di samping untuk membuat pesan konsultasi terstruktur secara otomatis, lengkap dengan perhitungan hemat promo dan klaim bonus script WhatsApp Anda.
+                    </p>
+                    <div class="bg-white/10 border border-white/15 rounded-2xl p-4 text-xs text-blue-100 space-y-2">
+                        <div class="font-bold text-sun-300"><i class="fa-solid fa-circle-info mr-1.5"></i>Nomor WhatsApp Tujuan Aktif:</div>
+                        <div id="formTargetPhoneDisplay" class="font-extrabold text-base text-white">+6283136036349</div>
+                        <div class="text-[11px] text-blue-200">Anda dapat mengubah nomor tujuan kapan saja melalui bar konfigurasi di bagian paling atas halaman.</div>
+                    </div>
+                </div>
+
+                <!-- Right Form Card -->
+                <div class="lg:col-span-7">
+                    <div class="bg-white text-slate-800 rounded-3xl p-6 sm:p-9 shadow-2xl">
+                        <!-- Form Input -->
+                        <form id="customWaForm" onsubmit="handleCustomFormSubmit(event)" class="space-y-4">
+                            <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-2">
+                                <h3 class="font-extrabold text-xl text-royal-950">Formulir Konsultasi & Klaim Promo</h3>
+                                <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-extrabold">
+                                    <i class="fa-brands fa-whatsapp mr-1"></i>Auto-WA
+                                </span>
+                            </div>
+
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="inputNama" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-1.5">Nama Lengkap *</label>
+                                    <input type="text" id="inputNama" required placeholder="Contoh: Budi Santoso" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-royal-600 focus:ring-2 focus:ring-royal-600/20 outline-none text-sm font-medium">
+                                </div>
+                                <div>
+                                    <label for="inputBisnis" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-1.5">Nama Bisnis / Brand *</label>
+                                    <input type="text" id="inputBisnis" required placeholder="Contoh: Kopi Senja Nusantara" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-royal-600 focus:ring-2 focus:ring-royal-600/20 outline-none text-sm font-medium">
+                                </div>
+                            </div>
+
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="inputPaket" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-1.5">Pilihan Paket</label>
+                                    <select id="inputPaket" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-royal-600 outline-none text-sm font-bold text-royal-950">
+                                        <option value="Starter Growth|1499000|2500000">Starter Growth (Rp 1.499.000)</option>
+                                        <option value="Scale-Up Pro [PALING LARIS]|2999000|5000000" selected>Scale-Up Pro [PALING LARIS] (Rp 2.999.000)</option>
+                                        <option value="Full Funnel Dominator|5499000|8500000">Full Funnel Dominator (Rp 5.499.000)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="inputTarget" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-1.5">Target Utama</label>
+                                    <select id="inputTarget" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-royal-600 outline-none text-sm font-semibold text-slate-800">
+                                        <option value="Naikkan Penjualan">Naikkan Penjualan</option>
+                                        <option value="Perbanyak Chat WA">Perbanyak Chat WA</option>
+                                        <option value="Brand Awareness">Brand Awareness</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="inputCatatan" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-1.5">Catatan Singkat (Opsional)</label>
+                                <textarea id="inputCatatan" rows="2" placeholder="Ceritakan singkat produk Anda atau kendala iklan saat ini..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-royal-600 focus:ring-2 focus:ring-royal-600/20 outline-none text-sm"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-4 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-base shadow-lg shadow-emerald-600/25 transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2.5">
+                                <i class="fa-brands fa-whatsapp text-xl"></i>
+                                <span>Kirim & Lanjut ke WhatsApp Sekarang</span>
+                            </button>
+                        </form>
+
+                        <!-- Live Preview Card (Muncul setelah submit) -->
+                        <div id="generatedPreviewCard" class="hidden mt-6 pt-6 border-t-2 border-dashed border-slate-200 space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase text-emerald-700">
+                                    <i class="fa-solid fa-circle-check"></i> Pesan WhatsApp Berhasil Dibuat!
+                                </span>
+                                <span id="savingsBadge" class="px-3 py-1 rounded-full bg-sun-400 text-royal-950 font-extrabold text-xs">
+                                    Hemat Rp 2.001.000 + Bonus Rp 750.000
+                                </span>
+                            </div>
+
+                            <!-- Ringkasan Estimasi Hemat & Bonus -->
+                            <div id="summaryMetricsBox" class="bg-royal-50 border border-royal-100 rounded-2xl p-4 text-xs space-y-1.5 text-slate-700"></div>
+
+                            <!-- Preview Teks Pesan WA -->
+                            <div class="bg-slate-900 text-slate-100 rounded-2xl p-4 text-xs">
+                                <div class="text-[10px] font-bold uppercase tracking-wider text-sun-400 mb-1.5">Preview Pesan Terkirim ke WhatsApp:</div>
+                                <pre id="generatedMessageText" class="whitespace-pre-wrap font-sans text-xs text-slate-200 leading-relaxed"></pre>
+                            </div>
+
+                            <!-- Fallback Buttons: Buka WhatsApp Manual & Salin Pesan -->
+                            <div class="grid sm:grid-cols-2 gap-3">
+                                <a id="manualWaButton" href="#" target="_blank" rel="noopener noreferrer" class="py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs text-center flex items-center justify-center gap-2 shadow">
+                                    <i class="fa-brands fa-whatsapp text-base"></i>
+                                    <span>Buka WhatsApp Manual</span>
+                                </a>
+                                <button type="button" id="copyMessageBtn" onclick="copyGeneratedMessage()" class="py-3.5 px-4 rounded-xl bg-royal-800 hover:bg-royal-700 text-white font-bold text-xs flex items-center justify-center gap-2 transition-colors">
+                                    <i class="fa-regular fa-copy"></i>
+                                    <span>Salin Pesan</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 9. FOOTER + SLIDE 9 ACADEMIC BREAKDOWN ACCORDION ==================== -->
+    <footer class="bg-royal-950 text-blue-200 border-t border-white/10 pt-12 pb-24 sm:pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <!-- Toggleable Academic Breakdown Accordion untuk Presentasi Dosen -->
+            <div class="rounded-2xl bg-white/5 border border-white/15 overflow-hidden">
+                <button type="button" onclick="toggleAcademicAccordion()" class="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-white/5 transition-colors">
+                    <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-lg bg-sun-400 text-royal-950 flex items-center justify-center font-extrabold text-sm">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </span>
+                        <div>
+                            <div class="font-extrabold text-sm sm:text-base text-white">Catatan Presentasi: Penerapan Prinsip Slide 9 (Offer & Message Development)</div>
+                            <div class="text-xs text-blue-300">Klik untuk melihat pemetaan teori Chapter 11 Digital Marketing pada landing page ini</div>
+                        </div>
+                    </div>
+                    <i id="accordionIcon" class="fa-solid fa-chevron-down text-sun-400 transition-transform duration-200"></i>
+                </button>
+
+                <div id="academicAccordionBody" class="hidden px-6 pb-6 pt-2 border-t border-white/10 text-xs sm:text-sm text-blue-100">
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4 mt-3">
+                        <div class="bg-royal-900/70 rounded-xl p-4 border border-white/10">
+                            <div class="font-extrabold text-sun-400 mb-1">1. Focus on Benefits, Not Just Features</div>
+                            <p class="text-xs leading-relaxed">Diterapkan pada <strong>Hero Headline</strong> & <strong>Tabel Perbandingan UVP</strong> yang membedakan agensi biasa (sekadar jual jumlah desain/fitur) dengan hasil nyata bisnis (closing WA meningkat & biaya chat hemat 62%).</p>
+                        </div>
+                        <div class="bg-royal-900/70 rounded-xl p-4 border border-white/10">
+                            <div class="font-extrabold text-sun-400 mb-1">2. Unique Value Proposition (UVP)</div>
+                            <p class="text-xs leading-relaxed">Menonjolkan posisi unik DigiBoost Studio sebagai agensi yang menyatukan psikologi copywriting, penawaran berinsentif tinggi, dan konversi langsung ke WhatsApp.</p>
+                        </div>
+                        <div class="bg-royal-900/70 rounded-xl p-4 border border-white/10">
+                            <div class="font-extrabold text-sun-400 mb-1">3. Compelling Offer & Incentive</div>
+                            <p class="text-xs leading-relaxed">Diterapkan lewat <strong>Diskon 40%</strong>, <strong>Live Countdown Timer</strong>, <strong>Bonus Script Follow-Up WA senilai Rp 750.000</strong>, serta <strong>Garansi Performa 30 Hari (Risk-Reversal)</strong>.</p>
+                        </div>
+                        <div class="bg-royal-900/70 rounded-xl p-4 border border-white/10">
+                            <div class="font-extrabold text-sun-400 mb-1">4. Persuasive Language & Storytelling</div>
+                            <p class="text-xs leading-relaxed">Menggunakan kerangka <strong>PAS (Problem – Agitate – Solution)</strong> yang menyentuh emosi pebisnis saat iklan boncos lalu menawarkan solusi terukur.</p>
+                        </div>
+                        <div class="bg-royal-900/70 rounded-xl p-4 border border-white/10">
+                            <div class="font-extrabold text-sun-400 mb-1">5. Clear & Unambiguous Call to Action</div>
+                            <p class="text-xs leading-relaxed">Setiap tombol CTA menggunakan kata kerja aktif yang jelas dan langsung mengarahkan prospek ke <code>https://wa.me/</code> dengan format pesan otomatis.</p>
+                        </div>
+                        <div class="bg-royal-900/70 rounded-xl p-4 border border-white/10">
+                            <div class="font-extrabold text-sun-400 mb-1">6. Brand Consistency Across Touchpoints</div>
+                            <p class="text-xs leading-relaxed">Konsistensi palet Royal Blue, Bright Yellow, Clean White, dan Deep Navy yang selaras dengan visual megaphone & chat bubble pada Slide 9.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Copyright -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-blue-300 pt-2">
+                <div class="font-extrabold text-white text-base">DigiBoost<span class="text-sun-400">Studio</span></div>
+                <div>Tugas Mata Kuliah Digital Marketing — Chapter 11: Offer and Message Development</div>
+                <div>&copy; 2026 DigiBoost Studio Indonesia</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== FLOATING WHATSAPP BUTTON ==================== -->
+    <div class="fixed bottom-5 right-5 z-50">
+        <button type="button" onclick="triggerWhatsApp('Halo DigiBoost Studio! Saya ingin konsultasi Digital Marketing & klaim promo Diskon 40%.')" aria-label="Chat WhatsApp" class="relative group flex items-center gap-3 bg-emerald-600 hover:bg-emerald-700 text-white pl-4 pr-5 py-3.5 rounded-full shadow-2xl shadow-emerald-950/50 border-2 border-white transition-all hover:scale-105">
+            <!-- Notification Badge "1" -->
+            <span class="absolute -top-1.5 -right-1 w-6 h-6 rounded-full bg-red-500 text-white font-extrabold text-xs flex items-center justify-center border-2 border-white shadow">
+                1
+            </span>
+            <i class="fa-brands fa-whatsapp text-2xl"></i>
+            <span class="font-extrabold text-sm">Chat WhatsApp</span>
+        </button>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        const STORAGE_KEY = "digiboost_wa_number";
+        const DEFAULT_WA = "623136036349";
+        let currentGeneratedMessage = "";
+
+        // Sanitasi nomor telepon ke format internasional 628xxx
+        function formatWaNumber(raw) {
+            let digits = (raw || "").replace(/\D/g, "");
+            if (digits.startsWith("0")) {
+                digits = "62" + digits.slice(1);
+            }
+            return digits.length >= 9 ? digits : DEFAULT_WA;
+        }
+
+        // Ambil nomor WA aktif dari localStorage atau default
+        function getActiveWaNumber() {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            return formatWaNumber(saved || DEFAULT_WA);
+        }
+
+        // Terapkan nomor WA baru dari Top Config Bar ke seluruh halaman
+        function applyGlobalWhatsApp() {
+            const inputEl = document.getElementById("globalWaInput");
+            const formatted = formatWaNumber(inputEl.value);
+            localStorage.setItem(STORAGE_KEY, formatted);
+            inputEl.value = formatted;
+            updateWaStatusUI(formatted);
+        }
+
+        // Perbarui badge status di Top Bar dan indikator di Formulir
+        function updateWaStatusUI(number) {
+            const statusText = document.getElementById("waStatusText");
+            const formDisplay = document.getElementById("formTargetPhoneDisplay");
+            if (statusText) statusText.textContent = `Terhubung ke +${number}`;
+            if (formDisplay) formDisplay.textContent = `+${number}`;
+        }
+
+        // Buka WhatsApp dengan pesan umum/CTA
+        function triggerWhatsApp(topic) {
+            const phone = getActiveWaNumber();
+            const message =
+                `Halo *DigiBoost Studio*! 👋\n\n` +
+                `Saya tertarik dengan: *${topic}*\n` +
+                `Boleh bantu jadwalkan sesi konsultasi untuk bisnis saya? Terima kasih!`;
+            const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+            window.open(url, "_blank", "noopener,noreferrer");
+        }
+
+        // Buka WhatsApp langsung dari kartu paket pricing
+        function orderPackageWhatsApp(packageName, promoPrice, bonusDetail) {
+            const phone = getActiveWaNumber();
+            const message =
+                `Halo *DigiBoost Studio*! 🚀\n` +
+                `Saya ingin memesan paket layanan berikut:\n\n` +
+                `• *Paket Pilihan:* ${packageName}\n` +
+                `• *Harga Promo:* ${promoPrice}\n` +
+                `• *Bonus Diklaim:* ${bonusDetail}\n\n` +
+                `Mohon informasi langkah selanjutnya untuk memulai kampanye. Terima kasih!`;
+            const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+            window.open(url, "_blank", "noopener,noreferrer");
+        }
+
+        // Toggle Sebelum vs Sesudah DigiBoost di Hero Dashboard
+        function toggleRoiMode(mode) {
+            const btnBefore = document.getElementById("btnBefore");
+            const btnAfter = document.getElementById("btnAfter");
+            const simBadge = document.getElementById("simBadge");
+            const simCopyText = document.getElementById("simCopyText");
+            const metricBox1 = document.getElementById("metricBox1");
+            const metricBox2 = document.getElementById("metricBox2");
+            const metricClosing = document.getElementById("metricClosing");
+            const metricClosingSub = document.getElementById("metricClosingSub");
+            const metricCost = document.getElementById("metricCost");
+            const metricCostSub = document.getElementById("metricCostSub");
+            const simSummaryLabel = document.getElementById("simSummaryLabel");
+            const simRoasBadge = document.getElementById("simRoasBadge");
+
+            if (mode === "before") {
+                btnBefore.className = "px-3 py-1.5 rounded-lg bg-red-500 text-white shadow transition-all";
+                btnAfter.className = "px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition-all";
+
+                simBadge.className = "px-2 py-0.5 rounded bg-red-100 text-red-700";
+                simBadge.textContent = "Pesan Umum / Fitur";
+                simCopyText.textContent = '"Jual Skincare BPOM Ready Stock. Tersedia berbagai varian ukuran. Cek katalog kami."';
+
+                metricBox1.className = "bg-red-50 border border-red-200 rounded-xl p-3.5 transition-all";
+                metricClosing.className = "font-extrabold text-2xl sm:text-3xl text-red-600 mt-0.5";
+                metricClosing.textContent = "1.1%";
+                metricClosingSub.className = "text-[11px] font-bold text-red-500 mt-1";
+                metricClosingSub.textContent = "Banyak tanya lalu menghilang";
+
+                metricBox2.className = "bg-slate-100 border border-slate-200 rounded-xl p-3.5 transition-all";
+                metricCost.className = "font-extrabold text-2xl sm:text-3xl text-slate-700 mt-0.5";
+                metricCost.textContent = "Rp 14.500";
+                metricCostSub.className = "text-[11px] font-bold text-slate-500 mt-1";
+                metricCostSub.textContent = "Biaya akuisisi mahal";
+
+                simSummaryLabel.textContent = "Status: Biaya Tinggi, Closing Rendah";
+                simRoasBadge.className = "px-2.5 py-1 rounded-lg bg-red-500 text-white font-extrabold";
+                simRoasBadge.textContent = "ROAS 0.9x";
+            } else {
+                btnAfter.className = "px-3 py-1.5 rounded-lg bg-sun-400 text-royal-950 shadow transition-all";
+                btnBefore.className = "px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition-all";
+
+                simBadge.className = "px-2 py-0.5 rounded bg-emerald-100 text-emerald-700";
+                simBadge.textContent = "Konversi Tinggi";
+                simCopyText.textContent = '"Wajah Cerah Bebas Jerawat dalam 14 Hari — Diskon 40% + Garansi Uang Kembali! Klik WA Sekarang."';
+
+                metricBox1.className = "bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 transition-all";
+                metricClosing.className = "font-extrabold text-2xl sm:text-3xl text-emerald-700 mt-0.5";
+                metricClosing.textContent = "+245%";
+                metricClosingSub.className = "text-[11px] font-bold text-emerald-600 mt-1";
+                metricClosingSub.textContent = "Pesan tajam & relevan";
+
+                metricBox2.className = "bg-royal-50 border border-royal-200 rounded-xl p-3.5 transition-all";
+                metricCost.className = "font-extrabold text-2xl sm:text-3xl text-royal-800 mt-0.5";
+                metricCost.textContent = "Rp 4.200";
+                metricCostSub.className = "text-[11px] font-bold text-royal-600 mt-1";
+                metricCostSub.textContent = "Hemat 62% anggaran";
+
+                simSummaryLabel.textContent = "Status: Pesan Tajam, Closing Naik +245%";
+                simRoasBadge.className = "px-2.5 py-1 rounded-lg bg-sun-400 text-royal-950 font-extrabold";
+                simRoasBadge.textContent = "ROAS 4.2x";
+            }
+        }
+
+        // Submit Custom WhatsApp Generator Form
+        function handleCustomFormSubmit(event) {
+            event.preventDefault();
+            const phone = getActiveWaNumber();
+            const nama = document.getElementById("inputNama").value.trim();
+            const bisnis = document.getElementById("inputBisnis").value.trim();
+            const paketRaw = document.getElementById("inputPaket").value.split("|");
+            const paketNama = paketRaw[0];
+            const hargaPromo = parseInt(paketRaw[1], 10);
+            const hargaNormal = parseInt(paketRaw[2], 10);
+            const hemat = hargaNormal - hargaPromo;
+            const target = document.getElementById("inputTarget").value;
+            const catatan = document.getElementById("inputCatatan").value.trim() || "-";
+
+            const formatRupiah = (num) => "Rp " + num.toLocaleString("id-ID");
+
+            const message =
+                `Halo *DigiBoost Studio*! 👋\n` +
+                `Saya ingin konsultasi & klaim penawaran Digital Marketing:\n\n` +
+                `• *Nama Lengkap:* ${nama}\n` +
+                `• *Nama Bisnis/Brand:* ${bisnis}\n` +
+                `• *Pilihan Paket:* ${paketNama} (${formatRupiah(hargaPromo)}/bln)\n` +
+                `• *Estimasi Hemat:* ${formatRupiah(hemat)} + Bonus Script WA Anti-Ghosting\n` +
+                `• *Target Utama:* ${target}\n` +
+                `• *Catatan Singkat:* ${catatan}\n\n` +
+                `Mohon bantu jadwalkan sesi konsultasinya. Terima kasih!`;
+
+            currentGeneratedMessage = message;
+            const waUrl = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+
+            // Update UI Preview Card
+            document.getElementById("savingsBadge").textContent = `Hemat ${formatRupiah(hemat)} + Bonus Rp 750.000`;
+            document.getElementById("summaryMetricsBox").innerHTML = `
+                <div class="flex justify-between"><span>Tujuan WhatsApp:</span><strong class="text-emerald-700">+${phone}</strong></div>
+                <div class="flex justify-between"><span>Paket Dipilih:</span><strong class="text-royal-950">${paketNama}</strong></div>
+                <div class="flex justify-between"><span>Harga Promo:</span><strong class="text-royal-800">${formatRupiah(hargaPromo)} <span class="line-through text-slate-400 font-normal">(${formatRupiah(hargaNormal)})</span></strong></div>
+                <div class="flex justify-between"><span>Bonus Eksklusif:</span><strong class="text-amber-700">5 Script Follow-Up WA (Senilai Rp 750.000)</strong></div>
+            `;
+            document.getElementById("generatedMessageText").textContent = message;
+            document.getElementById("manualWaButton").href = waUrl;
+            document.getElementById("generatedPreviewCard").classList.remove("hidden");
+
+            // Buka WhatsApp di tab baru
+            window.open(waUrl, "_blank", "noopener,noreferrer");
+        }
+
+        // Salin pesan WA yang dihasilkan ke clipboard
+        function copyGeneratedMessage() {
+            if (!currentGeneratedMessage) return;
+            const textarea = document.createElement("textarea");
+            textarea.value = currentGeneratedMessage;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand("copy");
+                const btn = document.getElementById("copyMessageBtn");
+                btn.innerHTML = `<i class="fa-solid fa-check"></i> <span>Tersalin!</span>`;
+                setTimeout(() => {
+                    btn.innerHTML = `<i class="fa-regular fa-copy"></i> <span>Salin Pesan</span>`;
+                }, 2200);
+            } catch (e) {
+                console.error(e);
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // Toggle Accordion Catatan Akademik Slide 9 di Footer
+        function toggleAcademicAccordion() {
+            const body = document.getElementById("academicAccordionBody");
+            const icon = document.getElementById("accordionIcon");
+            body.classList.toggle("hidden");
+            icon.classList.toggle("rotate-180");
+        }
+
+        // Live Countdown Timer (02:14:59)
+        function startCountdown() {
+            let totalSeconds = (2 * 3600) + (14 * 60) + 59;
+            const timerEl = document.getElementById("countdownTimer");
+            setInterval(() => {
+                if (totalSeconds <= 0) totalSeconds = (2 * 3600) + (14 * 60) + 59;
+                totalSeconds--;
+                const h = String(Math.floor(totalSeconds / 3600)).padStart(2, "0");
+                const m = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, "0");
+                const s = String(totalSeconds % 60).padStart(2, "0");
+                if (timerEl) timerEl.textContent = `${h}:${m}:${s}`;
+            }, 1000);
+        }
+
+        // Inisialisasi saat halaman dimuat
+        window.addEventListener("DOMContentLoaded", () => {
+            const activeNum = getActiveWaNumber();
+            const inputEl = document.getElementById("globalWaInput");
+            if (inputEl) inputEl.value = activeNum;
+            updateWaStatusUI(activeNum);
+            startCountdown();
+        });
+    </script>
+</body>
+</html>
